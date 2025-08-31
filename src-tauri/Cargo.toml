@@ -1,0 +1,24 @@
+[package]
+name = "desknest"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.0", features = [] }
+
+[dependencies]
+tauri = { version = "1.0", features = [ "fs-all", "window-set-size", "window-unmaximize", "window-set-position", "window-set-focus", "window-close", "window-start-dragging", "window-maximize", "dialog-open", "window-unminimize", "window-set-always-on-top", "shell-open", "window-minimize", "window-show", "window-hide", "system-tray"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+dirs = "5.0"
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.21"
+image = "0.24"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["winuser", "shellapi", "combaseapi", "objbase", "commctrl", "shlobj", "shobjidl", "handleapi", "fileapi", "winnt", "wingdi"] }
+
+[[bin]]
+name = "desknest"
+path = "src/main.rs"

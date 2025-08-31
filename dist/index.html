@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WY收纳边框</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 箭头窗口内容 -->
+    <div id="arrow-window" class="arrow-window">
+        <div class="arrow-icon">▶</div>
+    </div>
+    
+    <!-- 主收纳界面 -->
+    <div id="main-window" class="main-window hidden">
+        <div class="container">
+            <!-- 左侧收纳区域 -->
+            <div class="storage-area">
+                <div class="storage-header">
+                    <h2>收纳区域</h2>
+                    <div class="current-category">
+                        <span id="current-category-name">默认分类</span>
+                        <button class="lock-btn" id="lock-btn" title="锁定界面">🔓</button>
+                    </div>
+                </div>
+                <div class="grid-container" id="grid-container">
+                    <!-- 网格项目将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 右侧分类管理 -->
+            <div class="category-area">
+                <div class="category-header">
+                    <h2>分类管理</h2>
+                    <div class="header-actions">
+                        <button class="action-btn add-btn" id="add-category-btn" title="添加分类">+</button>
+                        <button class="action-btn edit-btn" id="edit-category-btn" title="编辑分类">✏️</button>
+                    </div>
+                </div>
+                <div class="category-list" id="category-list">
+                    <!-- 分类列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 添加分类对话框 -->
+    <div id="category-dialog" class="dialog hidden">
+        <div class="dialog-content">
+            <h3>添加分类</h3>
+            <input type="text" id="category-name-input" placeholder="分类名称" maxlength="20">
+            <div class="color-picker">
+                <label>选择颜色:</label>
+                <div class="color-options">
+                    <div class="color-option" data-color="#3498db" style="background-color: #3498db;"></div>
+                    <div class="color-option" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
+                    <div class="color-option" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
+                    <div class="color-option" data-color="#f39c12" style="background-color: #f39c12;"></div>
+                    <div class="color-option" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
+                    <div class="color-option" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
+                </div>
+            </div>
+            <div class="dialog-buttons">
+                <button id="cancel-category-btn">取消</button>
+                <button id="confirm-category-btn">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加快捷方式对话框 -->
+    <div class="dialog hidden" id="shortcut-dialog">
+        <div class="dialog-overlay"></div>
+        <div class="dialog-content modern-dialog">
+            <div class="dialog-header">
+                <div class="dialog-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </div>
+                <h3>添加快捷方式</h3>
+                <button class="dialog-close" id="close-shortcut-dialog">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dialog-body">
+                <div class="form-section">
+                    <div class="input-group">
+                        <label for="shortcut-name-input" class="input-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 7V4a2 2 0 0 1 2-2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                            快捷方式名称
+                        </label>
+                        <input type="text" id="shortcut-name-input" class="modern-input" placeholder="为你的快捷方式起个名字...">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/>
+                            </svg>
+                            选择目标
+                        </label>
+                        <div class="path-display">
+                            <input type="text" id="shortcut-path-input" class="modern-input path-input" placeholder="点击下方按钮选择文件或文件夹" readonly>
+
+                        </div>
+
+                        <div class="browse-buttons">
+                            <button class="browse-btn file-btn" id="browse-file-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                                <span>选择文件</span>
+                            </button>
+                            <button class="browse-btn folder-btn" id="browse-folder-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/>
+                                </svg>
+                                <span>选择文件夹</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button class="btn btn-secondary" id="cancel-shortcut-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    取消
+                </button>
+                <button class="btn btn-primary" id="confirm-shortcut-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20,6 9,17 4,12"/>
+                    </svg>
+                    添加快捷方式
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
